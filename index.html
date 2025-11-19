@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Gym Planner</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#dashboard"><i class="fas fa-dumbbell"></i> FitTrack</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#workout-planner">Workout Planner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calorie-tracker">Calorie Tracker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#diet-plan">Diet Plan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bmi-calculator">BMI Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#water-reminder">Water Reminder</a>
+                    </li>
+                </ul>
+                <button id="theme-toggle" class="btn btn-outline-light"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <main class="container my-5">
+       
+        <section id="dashboard" class="section">
+            <h2 class="mb-4"><i class="fas fa-chart-line"></i> Dashboard</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Weekly Workouts</h5>
+                            <canvas id="workoutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Calorie Intake</h5>
+                            <canvas id="calorieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Completed Workouts</h5>
+                            <h3 id="completed-workouts">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Calories Consumed</h5>
+                            <h3 id="calories-consumed">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Motivational Quote</h5>
+                            <p id="motivational-quote">Stay fit, stay healthy!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="workout-planner" class="section">
+            <h2 class="mb-4"><i class="fas fa-calendar-alt"></i> Workout Planner</h2>
+            <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#workoutModal"><i class="fas fa-plus"></i> Add Workout</button>
+            <div id="weekly-workouts" class="row">
+                
+            </div>
+        </section>
+
+        <section id="calorie-tracker" class="section">
+            <h2 class="mb-4"><i class="fas fa-utensils"></i> Calorie Tracker</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Add Meal</h5>
+                            <form id="meal-form">
+                                <div class="mb-3">
+                                    <label for="meal-name" class="form-label">Meal Name</label>
+                                    <input type="text" class="form-control" id="meal-name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="meal-calories" class="form-label">Calories</label>
+                                    <input type="number" class="form-control" id="meal-calories" required>
+                                </div>
+                                <button type="submit" class="btn btn-success">Add Meal</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Daily Progress</h5>
+                            <p>Goal: <span id="calorie-goal">2000</span> calories</p>
+                            <div class="progress mb-3">
+                                <div class="progress-bar" id="calorie-progress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <p>Total: <span id="total-calories">0</span> calories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Today's Meals</h5>
+                    <ul id="meal-list" class="list-group">
+                        
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="diet-plan" class="section">
+            <h2 class="mb-4"><i class="fas fa-apple-alt"></i> Diet Plan</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Lose Weight</h5>
+                            <button class="btn btn-danger" onclick="showDietPlan('lose')">View Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Maintain Weight</h5>
+                            <button class="btn btn-warning" onclick="showDietPlan('maintain')">View Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Gain Weight</h5>
+                            <button class="btn btn-success" onclick="showDietPlan('gain')">View Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="diet-plan-content" class="mt-4">
+                
+            </div>
+        </section>
+
+      
+        <section id="bmi-calculator" class="section">
+            <h2 class="mb-4"><i class="fas fa-calculator"></i> BMI Calculator</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="bmi-form">
+                                <div class="mb-3">
+                                    <label for="height" class="form-label">Height (cm)</label>
+                                    <input type="number" class="form-control" id="height" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="weight" class="form-label">Weight (kg)</label>
+                                    <input type="number" class="form-control" id="weight" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Calculate BMI</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Your BMI</h5>
+                            <h3 id="bmi-result">-</h3>
+                            <p id="bmi-category">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="water-reminder" class="section">
+            <h2 class="mb-4"><i class="fas fa-tint"></i> Water Intake Reminder</h2>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Daily Water Goal: 4 liters</h5>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-info" id="water-progress" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <p>Liters consumed: <span id="glasses-consumed">0</span>/4</p>
+                    <button class="btn btn-info" onclick="addGlass()"><i class="fas fa-plus"></i> Add liter</button>
+                    <button class="btn btn-secondary ms-2" onclick="resetWater()"><i class="fas fa-refresh"></i> Reset</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="modal fade" id="workoutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add/Edit Workout</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="workout-form">
+                        <div class="mb-3">
+                            <label for="workout-name" class="form-label">Workout Name</label>
+                            <input type="text" class="form-control" id="workout-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="workout-sets" class="form-label">Number of Sets</label>
+                            <input type="number" class="form-control" id="workout-sets" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="workout-muscle" class="form-label">Muscle Group</label>
+                            <select class="form-control" id="workout-muscle" required>
+                                <option value="chest">Chest</option>
+                                <option value="back">Back</option>
+                                <option value="legs">Legs</option>
+                                <option value="arms">Arms</option>
+                                <option value="shoulders">Shoulders</option>
+                                <option value="core">Core</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="workout-day" class="form-label">Day of Week</label>
+                            <select class="form-control" id="workout-day" required>
+                                <option value="monday">Monday</option>
+                                <option value="tuesday">Tuesday</option>
+                                <option value="wednesday">Wednesday</option>
+                                <option value="thursday">Thursday</option>
+                                <option value="friday">Friday</option>
+                                <option value="saturday">Saturday</option>
+                                <option value="sunday">Sunday</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Workout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+    <script src="script.js"></script>
+</body>
+</html>
